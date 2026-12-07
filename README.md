@@ -1,6 +1,7 @@
 # Library/Anwendung zum Mapping des DNPM-Datenmodells 2.1 in ein FHIR-Bundle
 
-Diese Library/Anwendung ermöglicht das Mapping des DNPM-Datenmodells 2.1 für das Modellvorhaben Genomsequenzierung in ein FHIR-Bundle.
+Diese Library/Anwendung ermöglicht das Mapping des DNPM-Datenmodells 2.1 für das Modellvorhaben Genomsequenzierung in
+ein FHIR-Bundle.
 
 ## Anwendung
 
@@ -99,11 +100,14 @@ Implementiert ist:
 | Variante - RNA-Fusion            | ⛅               | Verpflichtend       |
 | Gen. Implikation - diagnostisch  | ⛅               |                     |
 | Gen. Implikation - therapeutisch | -                |                     |
+| Genomic Study                    | ☔ (1)           |                     |
 | Mol Biomarker - TMB              | ⛅               | Verpflichtend       |
 | Mol Biomarker - MSI              | ⛅               | Verpflichtend       |
 | Mol Biomarker - HRD-Score        | ⛅               | Verpflichtend       |
 | Mol Biomarker - BRCAness         | ⛅               | Verpflichtend       |
 | RNA-Seq                          | Nicht vorgesehen | Verpflichtend       |
+
+1. Aktuell sind noch keine Verweise auf Sequenzer, Kit etc. implementiert.
 
 ### MII-MTB – Bereich: Molekular-Pathologie-Befund
 
