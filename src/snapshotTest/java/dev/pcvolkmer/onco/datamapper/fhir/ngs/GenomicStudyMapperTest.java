@@ -6,24 +6,27 @@ import dev.pcvolkmer.onco.datamapper.fhir.builders.DizUniMrReferenceBuilder;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class GenomicStudyMapperTest extends DnpmToFhirTest {
 
   @ParameterizedTest
-  @ValueSource(strings = {"ngsreports.json"})
+  @ValueSource(strings = {"mv64e-mtb-fake-patient.json"})
   void shouldMapDiagnostischeImplikation(String filename) throws IOException {
     var inputStream =
         Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filename));
 
     var mtb = Converter.fromJsonString(new String(inputStream.readAllBytes()));
 
-    var mapper = new GenomicStudyMapper(new DizUniMrReferenceBuilder(), List.of());
+    var mapper =
+        new GenomicStudyMapper(
+            new GenomicStudyAnalysisMapper(new DizUniMrReferenceBuilder(), List.of()),
+            new DizUniMrReferenceBuilder(),
+            List.of());
 
-    var fhir = mtb.getNgsReports().stream().map(mapper::map).collect(Collectors.toList());
+    var fhir = mapper.map(mtb);
 
-    verifyAll(fhir, filename);
+    verify(fhir, filename);
   }
 }

@@ -100,7 +100,8 @@ Implementiert ist:
 | Variante - RNA-Fusion            | ⛅               | Verpflichtend       |
 | Gen. Implikation - diagnostisch  | ⛅               |                     |
 | Gen. Implikation - therapeutisch | -                |                     |
-| Genomic Study                    | ☔ (1)           |                     |
+| Genomic Study                    | ⛅               |                     |
+| Genomic Study Analysis           | ☔ (1)           |                     |
 | Mol Biomarker - TMB              | ⛅               | Verpflichtend       |
 | Mol Biomarker - MSI              | ⛅               | Verpflichtend       |
 | Mol Biomarker - HRD-Score        | ⛅               | Verpflichtend       |
