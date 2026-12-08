@@ -208,6 +208,13 @@ public class PatientRecordMapper {
           .filter(item -> item.getResults().getTmb() != null)
           .map(item -> item.getResults().getTmb())
           .forEach(item -> tmbMapper.addToBundle(bundle, item));
+
+      final var genomicStudyAnalysisMapper =
+          new GenomicStudyAnalysisMapper(referenceBuilder, filters);
+      final var genomicStudyMapper =
+          new GenomicStudyMapper(genomicStudyAnalysisMapper, referenceBuilder, filters);
+      genomicStudyMapper.addToBundle(bundle, patientRecord);
+      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addToBundle(bundle, item));
     }
 
     final var msiFindings = patientRecord.getMsiFindings();

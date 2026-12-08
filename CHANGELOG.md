@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/pcvolkmer/dnpm-to-fhir/compare/v0.1.1...v0.1.2) (2026-12-07)
+
+
+### Features
+
+* add genomic study analysis mapping ([#22](https://github.com/pcvolkmer/dnpm-to-fhir/issues/22)) ([dabc1d7](https://github.com/pcvolkmer/dnpm-to-fhir/commit/dabc1d741a23b24cae23330b08627bd130a771e1))
+* initial support for genomic study mapping ([#20](https://github.com/pcvolkmer/dnpm-to-fhir/issues/20)) ([529e7d9](https://github.com/pcvolkmer/dnpm-to-fhir/commit/529e7d9110f36d138a760f38ece3a6d21d9f361d))
+
 ## [0.1.1](https://github.com/pcvolkmer/dnpm-to-fhir/compare/v0.1.0...v0.1.1) (2026-11-18)
 
 

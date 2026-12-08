@@ -7365,6 +7365,88 @@
       "url": "Observation?identifier=https://fhir.diz.uni-marburg.de/sid/observation-id|a931f089-9ef1-4693-a706-a99bfa50c4dd_tmb"
     }
   }, {
+    "fullUrl": "urn:uuid:781667f0-7dcb-7a4e-6326-e5c5b0fefe1f",
+    "resource": {
+      "resourceType": "Procedure",
+      "meta": {
+        "source": "https://fhir.diz.uni-marburg.de/data-source/dnpm",
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-genomic-study" ]
+      },
+      "extension": [ {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-ext",
+        "valueReference": {
+          "reference": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+        }
+      } ],
+      "identifier": [ {
+        "system": "https://fhir.diz.uni-marburg.de/sid/procedure-id",
+        "value": "4ba7adb6-ee5a-40d5-89fe-670cb6af86c6_ngsgs"
+      } ],
+      "status": "completed",
+      "category": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient?identifier=https://fhir.diz.uni-marburg.de/sid/patient-id|4ba7adb6-ee5a-40d5-89fe-670cb6af86c6"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|4ba7adb6-ee5a-40d5-89fe-670cb6af86c6_ngsgs"
+    }
+  }, {
+    "fullUrl": "urn:uuid:725008c3-f607-378b-0308-cc18d561b58a",
+    "resource": {
+      "resourceType": "Procedure",
+      "meta": {
+        "source": "https://fhir.diz.uni-marburg.de/data-source/dnpm",
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-genomic-study-analysis" ]
+      },
+      "extension": [ {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-method-type",
+        "valueCodeableConcept": {
+          "coding": [ {
+            "system": "http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/genomic-study-method-type-cs",
+            "code": "ngs-mps",
+            "display": "Next-Generation (NGS)/Massively parallel sequencing (MPS)"
+          } ]
+        }
+      }, {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-focus",
+        "valueReference": {
+          "reference": "Patient?identifier=https://fhir.diz.uni-marburg.de/sid/patient-id|4ba7adb6-ee5a-40d5-89fe-670cb6af86c6"
+        }
+      }, {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-genome-build",
+        "valueCoding": {
+          "system": "http://loinc.org",
+          "code": "LA26806-2",
+          "display": "GRCh38"
+        }
+      } ],
+      "identifier": [ {
+        "system": "https://fhir.diz.uni-marburg.de/sid/procedure-id",
+        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+      } ],
+      "status": "completed",
+      "category": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "laboratory"
+        } ]
+      },
+      "subject": {
+        "reference": "Patient?identifier=https://fhir.diz.uni-marburg.de/sid/patient-id|4ba7adb6-ee5a-40d5-89fe-670cb6af86c6"
+      }
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+    }
+  }, {
     "fullUrl": "urn:uuid:2eab2ec6-a20c-d2de-c33f-9f2bf15d65ed",
     "resource": {
       "resourceType": "Observation",

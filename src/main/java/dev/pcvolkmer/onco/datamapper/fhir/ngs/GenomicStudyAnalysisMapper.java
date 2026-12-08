@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import org.hl7.fhir.r4.model.*;
-import org.hl7.fhir.r4.model.Type;
 
 public class GenomicStudyAnalysisMapper implements ManyMapper<SomaticNgsReport, Procedure> {
 
@@ -38,6 +37,12 @@ public class GenomicStudyAnalysisMapper implements ManyMapper<SomaticNgsReport, 
               mapper.devices.forEach(device -> device.addToBundle(bundle, sourceItem));
               mapper.addToBundle(bundle, sourceItem);
             });
+  }
+
+  public List<Reference> getAnalysisReferences(SomaticNgsReport sourceItem) {
+    return getAnalysisMappers(sourceItem).stream()
+        .map(mapper -> mapper.getReference(sourceItem))
+        .toList();
   }
 
   private List<SingleAnalysisMapper> getAnalysisMappers(SomaticNgsReport report) {
@@ -123,6 +128,10 @@ public class GenomicStudyAnalysisMapper implements ManyMapper<SomaticNgsReport, 
 
       // Focus
       // TODO: Referenz auf Erkrankung?
+      result.addExtension(
+          new Extension(
+              "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-focus",
+              this.getPatientReference(sourceItem)));
 
       // Specimen
       // TODO: specimen
