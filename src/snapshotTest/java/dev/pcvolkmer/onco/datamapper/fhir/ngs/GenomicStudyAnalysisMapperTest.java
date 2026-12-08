@@ -10,19 +10,21 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-public class GenomicStudyAnalysisMapperTest extends DnpmToFhirTest {
+class GenomicStudyAnalysisMapperTest extends DnpmToFhirTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"ngsreports.json"})
-  void shouldMapDiagnostischeImplikation(String filename) throws IOException {
+  void shouldMapGenomicStudyAnalysis(String filename) throws IOException {
     var inputStream =
-        Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filename));
-
+        Objects.requireNonNull(this.getClass().getClassLoader().getResourceAsStream(filename));
     var mtb = Converter.fromJsonString(new String(inputStream.readAllBytes()));
 
-    var mapper = new GenomicStudyAnalysisMapper(new DizUniMrReferenceBuilder(), List.of());
+    final var mapper = new GenomicStudyAnalysisMapper(new DizUniMrReferenceBuilder(), List.of());
 
-    var fhir = mtb.getNgsReports().stream().map(mapper::map).collect(Collectors.toList());
+    var fhir =
+        mtb.getNgsReports().stream()
+            .flatMap(report -> mapper.mapToMany(report).stream())
+            .collect(Collectors.toList());
 
     verifyAll(fhir, filename);
   }

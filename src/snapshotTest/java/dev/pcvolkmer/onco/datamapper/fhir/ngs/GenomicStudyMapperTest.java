@@ -13,7 +13,7 @@ public class GenomicStudyMapperTest extends DnpmToFhirTest {
 
   @ParameterizedTest
   @ValueSource(strings = {"mv64e-mtb-fake-patient.json"})
-  void shouldMapDiagnostischeImplikation(String filename) throws IOException {
+  void shouldMapGenomicStudy(String filename) throws IOException {
     var inputStream =
         Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filename));
 

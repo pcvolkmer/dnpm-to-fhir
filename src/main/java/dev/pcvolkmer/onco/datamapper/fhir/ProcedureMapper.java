@@ -39,6 +39,6 @@ public abstract class ProcedureMapper<S> extends DnpmToFhirMapper<S, Procedure> 
 
   @Override
   public String getSystem() {
-    return String.format("%s/sid/procedure-id", this.fhirSystemBaseUrl);
+    return this.fhirProperties.identifierSystem("procedure-id");
   }
 }

@@ -7,7 +7,7 @@
   "extension": [ {
     "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-ext",
     "valueReference": {
-      "reference": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+      "reference": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsanalysis_0"
     }
   } ],
   "identifier": [ {

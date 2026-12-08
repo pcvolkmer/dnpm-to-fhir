@@ -210,7 +210,7 @@ public class PatientRecordMapper {
       final var genomicStudyMapper =
           new GenomicStudyMapper(genomicStudyAnalysisMapper, referenceBuilder, filters);
       genomicStudyMapper.addToBundle(bundle, patientRecord);
-      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addToBundle(bundle, item));
+      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addManyToBundle(bundle, item));
     }
 
     final var msiFindings = patientRecord.getMsiFindings();

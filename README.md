@@ -38,10 +38,13 @@ var fhirJsonString = FhirContext.forR4().newJsonParser().encodeToString(mapper.m
 
 ### Referenz-Builder
 
-Es sind aktuell zwei Referenz-Builder implementiert
+Es sind aktuell drei Referenz-Builder implementiert
 
-* `DefaultReferenceBuilder`: Die Standardimplemntierung, nutzbar von zahlreichen Standorten
+* `DefaultReferenceBuilder`: Die Standardimplementierung, nutzbar von zahlreichen Standorten
 * `DizUniMrReferenceBuilder`: Implementierung für das DIZ der Universität Marburg
+* `ToFhirReferenceBuilder`: Generierung von FHIR-Ressourcen-IDs und Referenzen via [to-fhir](https://github.com/diz-uker/to-fhir)-Library.
+
+Über FhirProperties können Identifier-Systeme und meta.source standortspezifisch konfiguriert werden.
 
 Weitere Implementierungen müssen das Interface `ReferenceBuilder` implementieren.
 
@@ -94,21 +97,29 @@ Implementiert ist:
 
 | FHIR-Profil                      | Status           | MII Förderkriterien |
 |----------------------------------|------------------|---------------------|
+| Genomic Study                    | ⛅               |                     |
+| Genomic Study Analysis         | ☔ (2)         | Verpflichtend (1)|
+| Genomic Study Device           | ☔ (3)       |                     |
 | Variante - Einfache Variante     | ⛅               | Verpflichtend       |
 | Variante - Copy Number Variant   | ⛅               | Verpflichtend       |
-| Variante - DNA-Fusion            | ⛅               | Verpflichtend       |
-| Variante - RNA-Fusion            | ⛅               | Verpflichtend       |
+| Variante - DNA-Fusion            | ⛅               | ~~Verpflichtend~~ (1)|
+| Variante - RNA-Fusion            | ⛅               | ~~Verpflichtend~~ (1) |
 | Gen. Implikation - diagnostisch  | ⛅               |                     |
 | Gen. Implikation - therapeutisch | -                |                     |
-| Genomic Study                    | ⛅               |                     |
-| Genomic Study Analysis           | ☔ (1)           |                     |
 | Mol Biomarker - TMB              | ⛅               | Verpflichtend       |
 | Mol Biomarker - MSI              | ⛅               | Verpflichtend       |
 | Mol Biomarker - HRD-Score        | ⛅               | Verpflichtend       |
 | Mol Biomarker - BRCAness         | ⛅               | Verpflichtend       |
-| RNA-Seq                          | Nicht vorgesehen | Verpflichtend       |
+| RNA-Seq                          | Nicht vorgesehen | ~~Verpflichtend~~ (1)|
 
-1. Aktuell sind noch keine Verweise auf Sequenzer, Kit etc. implementiert.
+(1) offener Vorschlag zur Anpassung der Förderkriterien
+
+(2) folgende Punkt sind noch offen / zu diskutieren:
+- Focus referenziert aktuell Patient, IG empfiehlt diagnose
+- Specimen Referenz wird noch nicht gesetzt
+- Sequencer wird schon referenziert, aber Kits und Pipelines noch nicht
+
+(3) Kits und Pipelines (device.type (function)) noch nicht implementiert.
 
 ### MII-MTB – Bereich: Molekular-Pathologie-Befund
 

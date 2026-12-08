@@ -7232,7 +7232,7 @@
       "extension": [ {
         "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-ext",
         "valueReference": {
-          "reference": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+          "reference": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsanalysis_0"
         }
       } ],
       "identifier": [ {
@@ -7255,7 +7255,71 @@
       "url": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|4ba7adb6-ee5a-40d5-89fe-670cb6af86c6_ngsgs"
     }
   }, {
-    "fullUrl": "urn:uuid:725008c3-f607-378b-0308-cc18d561b58a",
+    "fullUrl": "urn:uuid:08c6e3fd-9666-82a7-190a-6f790e665244",
+    "resource": {
+      "resourceType": "Device",
+      "meta": {
+        "source": "https://fhir.diz.uni-marburg.de/data-source/dnpm",
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/genomic-study-device" ]
+      },
+      "identifier": [ {
+        "system": "https://fhir.diz.uni-marburg.de/sid/device-id",
+        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-device"
+      } ],
+      "deviceName": [ {
+        "name": "Sequencer",
+        "type": "user-friendly-name"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-device"
+    }
+  }, {
+    "fullUrl": "urn:uuid:27e4a65a-dc5b-db6c-d598-8e4506797cb3",
+    "resource": {
+      "resourceType": "Device",
+      "meta": {
+        "source": "https://fhir.diz.uni-marburg.de/data-source/dnpm",
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/genomic-study-device" ]
+      },
+      "identifier": [ {
+        "system": "https://fhir.diz.uni-marburg.de/sid/device-id",
+        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-kit"
+      } ],
+      "manufacturer": "Manufacturer",
+      "deviceName": [ {
+        "name": "Kit Type",
+        "type": "user-friendly-name"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-kit"
+    }
+  }, {
+    "fullUrl": "urn:uuid:97fe2676-b62a-01e2-1c1e-16d320c2b5f6",
+    "resource": {
+      "resourceType": "Device",
+      "meta": {
+        "source": "https://fhir.diz.uni-marburg.de/data-source/dnpm",
+        "profile": [ "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/genomic-study-device" ]
+      },
+      "identifier": [ {
+        "system": "https://fhir.diz.uni-marburg.de/sid/device-id",
+        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_pipeline"
+      } ],
+      "deviceName": [ {
+        "name": "https://github.com/pipeline-project",
+        "type": "user-friendly-name"
+      } ]
+    },
+    "request": {
+      "method": "PUT",
+      "url": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_pipeline"
+    }
+  }, {
+    "fullUrl": "urn:uuid:39c2fa56-8259-4dc1-4fb3-90eefcb21347",
     "resource": {
       "resourceType": "Procedure",
       "meta": {
@@ -7266,9 +7330,9 @@
         "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-method-type",
         "valueCodeableConcept": {
           "coding": [ {
-            "system": "http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/genomic-study-method-type-cs",
-            "code": "ngs-mps",
-            "display": "Next-Generation (NGS)/Massively parallel sequencing (MPS)"
+            "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-genomic-analysis-method-type",
+            "code": "whole-exom-sequencing",
+            "display": "Whole Exom Sequencing (WES)"
           } ]
         }
       }, {
@@ -7278,15 +7342,50 @@
         }
       }, {
         "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-genome-build",
-        "valueCoding": {
-          "system": "http://loinc.org",
-          "code": "LA26806-2",
-          "display": "GRCh38"
+        "valueCodeableConcept": {
+          "coding": [ {
+            "system": "http://loinc.org",
+            "code": "LA26806-2",
+            "display": "GRCh38"
+          } ]
         }
+      }, {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-device",
+        "extension": [ {
+          "url": "device",
+          "valueReference": {
+            "reference": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-device"
+          }
+        }, {
+          "url": "function",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-genomicanalysis-devicefunction",
+              "code": "sequencing-device",
+              "display": "Sequenziergerät"
+            } ]
+          }
+        } ]
+      }, {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-device",
+        "extension": [ {
+          "url": "device",
+          "valueReference": {
+            "reference": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_sequencing-kit"
+          }
+        } ]
+      }, {
+        "url": "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-device",
+        "extension": [ {
+          "url": "device",
+          "valueReference": {
+            "reference": "Device?identifier=https://fhir.diz.uni-marburg.de/sid/device-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsdevice_0_pipeline"
+          }
+        } ]
       } ],
       "identifier": [ {
         "system": "https://fhir.diz.uni-marburg.de/sid/procedure-id",
-        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+        "value": "f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsanalysis_0"
       } ],
       "status": "completed",
       "category": {
@@ -7301,7 +7400,7 @@
     },
     "request": {
       "method": "PUT",
-      "url": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsgsa"
+      "url": "Procedure?identifier=https://fhir.diz.uni-marburg.de/sid/procedure-id|f98b924a-c7ad-4c23-8317-b3e65768a49b_ngsanalysis_0"
     }
   }, {
     "fullUrl": "urn:uuid:2eab2ec6-a20c-d2de-c33f-9f2bf15d65ed",

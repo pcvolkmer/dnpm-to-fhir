@@ -34,7 +34,9 @@ public class GenomicStudyMapper extends ProcedureMapper<PatientRecord> {
   public Procedure map(PatientRecord sourceItem) {
     var result = new Procedure();
 
-    result.addIdentifier().setSystem(this.getSystem()).setValue(this.getId(sourceItem));
+    this.setResourceId(
+        result,
+        result.addIdentifier().setSystem(this.getSystem()).setValue(this.getId(sourceItem)));
 
     result.setMeta(
         new Meta()
@@ -53,38 +55,19 @@ public class GenomicStudyMapper extends ProcedureMapper<PatientRecord> {
 
     if (null != sourceItem.getNgsReports()) {
       for (SomaticNgsReport item : sourceItem.getNgsReports()) {
-        result
-            .addExtension()
-            .setUrl(
-                "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-ext")
-            .setValue(
-                referenceBuilder.getReference(
-                    genomicStudyAnalysisMapper.getId(item), genomicStudyAnalysisMapper));
+        genomicStudyAnalysisMapper
+            .getAnalysisReferences(item)
+            .forEach(
+                reference ->
+                    result.addExtension(
+                        new Extension(
+                            "http://hl7.org/fhir/uv/genomics-reporting/StructureDefinition/genomic-study-analysis-ext",
+                            reference)));
       }
     }
 
     result.setSubject(this.getPatientReference(sourceItem));
 
     return result;
-  }
-
-  private Coding getRefGenomeCoding(SomaticNgsReport sourceItem) {
-    switch (sourceItem.getMetadata().get(0).getReferenceGenome()) {
-      case "HG19":
-        return new CodeableConcept()
-            .addCoding()
-            .setSystem("http://loinc.org")
-            .setCode("LA14029-5")
-            .setDisplay("GRCh37");
-      case "HG38":
-        return new CodeableConcept()
-            .addCoding()
-            .setSystem("http://loinc.org")
-            .setCode("LA26806-2")
-            .setDisplay("GRCh38");
-      default:
-        throw new IllegalArgumentException(
-            "Unknown reference genome: " + sourceItem.getMetadata().get(0).getReferenceGenome());
-    }
   }
 }
