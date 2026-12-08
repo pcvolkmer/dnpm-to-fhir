@@ -98,19 +98,28 @@ Implementiert ist:
 | FHIR-Profil                      | Status           | MII Förderkriterien |
 |----------------------------------|------------------|---------------------|
 | Genomic Study                    | ⛅               |                     |
-| Genomic Study Analysis         | ☔           | Verpflichtend|
-| Genomic Study Device           | ☔        |                     |
+| Genomic Study Analysis         | ☔ (2)         | Verpflichtend (1)|
+| Genomic Study Device           | ☔ (3)       |                     |
 | Variante - Einfache Variante     | ⛅               | Verpflichtend       |
 | Variante - Copy Number Variant   | ⛅               | Verpflichtend       |
-| Variante - DNA-Fusion            | ⛅               | Verpflichtend       |
-| Variante - RNA-Fusion            | ⛅               | Verpflichtend       |
+| Variante - DNA-Fusion            | ⛅               | ~~Verpflichtend~~ (1)|
+| Variante - RNA-Fusion            | ⛅               | ~~Verpflichtend~~ (1) |
 | Gen. Implikation - diagnostisch  | ⛅               |                     |
 | Gen. Implikation - therapeutisch | -                |                     |
 | Mol Biomarker - TMB              | ⛅               | Verpflichtend       |
 | Mol Biomarker - MSI              | ⛅               | Verpflichtend       |
 | Mol Biomarker - HRD-Score        | ⛅               | Verpflichtend       |
 | Mol Biomarker - BRCAness         | ⛅               | Verpflichtend       |
-| RNA-Seq                          | Nicht vorgesehen | Verpflichtend       |
+| RNA-Seq                          | Nicht vorgesehen | ~~Verpflichtend~~ (1)|
+
+(1) offener Vorschlag zur Anpassung der Förderkriterien
+
+(2) folgende Punkt sind noch offen / zu diskutieren:
+- Focus referenziert aktuell Patient, IG empfiehlt diagnose
+- Specimen Referenz wird noch nicht gesetzt
+- Sequencer wird schon referenziert, aber Kits und Pipelines noch nicht
+
+(3) Kits und Pipelines (device.type (function)) noch nicht implementiert.
 
 ### MII-MTB – Bereich: Molekular-Pathologie-Befund
 
