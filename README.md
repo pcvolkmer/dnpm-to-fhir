@@ -97,23 +97,20 @@ Implementiert ist:
 
 | FHIR-Profil                      | Status           | MII Förderkriterien |
 |----------------------------------|------------------|---------------------|
-| Genomic Study - Analysis         | ☔ (WIP)           | Verpflichtend (?)|
-| Genomic Study - Device           | ☔ (WIP)        |                     |
+| Genomic Study                    | ⛅               |                     |
+| Genomic Study Analysis         | ☔           | Verpflichtend|
+| Genomic Study Device           | ☔        |                     |
 | Variante - Einfache Variante     | ⛅               | Verpflichtend       |
 | Variante - Copy Number Variant   | ⛅               | Verpflichtend       |
 | Variante - DNA-Fusion            | ⛅               | Verpflichtend       |
 | Variante - RNA-Fusion            | ⛅               | Verpflichtend       |
 | Gen. Implikation - diagnostisch  | ⛅               |                     |
 | Gen. Implikation - therapeutisch | -                |                     |
-| Genomic Study                    | ⛅               |                     |
-| Genomic Study Analysis           | ☔ (1)           |                     |
 | Mol Biomarker - TMB              | ⛅               | Verpflichtend       |
 | Mol Biomarker - MSI              | ⛅               | Verpflichtend       |
 | Mol Biomarker - HRD-Score        | ⛅               | Verpflichtend       |
 | Mol Biomarker - BRCAness         | ⛅               | Verpflichtend       |
 | RNA-Seq                          | Nicht vorgesehen | Verpflichtend       |
-
-1. Aktuell sind noch keine Verweise auf Sequenzer, Kit etc. implementiert.
 
 ### MII-MTB – Bereich: Molekular-Pathologie-Befund
 
