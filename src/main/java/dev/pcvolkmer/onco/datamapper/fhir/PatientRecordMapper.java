@@ -155,10 +155,6 @@ public class PatientRecordMapper {
     final var ngsReports = patientRecord.getNgsReports();
     if (null != ngsReports) {
 
-      final var genomicStudyAnalysisMapper =
-          new GenomicStudyAnalysisMapper(referenceBuilder, filters);
-      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addManyToBundle(bundle, item));
-
       final var einfacheVarianteMapper = new EinfacheVarianteMapper(referenceBuilder, filters);
       ngsReports.stream()
           .filter(item -> item.getResults().getSimpleVariants() != null)
@@ -214,7 +210,7 @@ public class PatientRecordMapper {
       final var genomicStudyMapper =
           new GenomicStudyMapper(genomicStudyAnalysisMapper, referenceBuilder, filters);
       genomicStudyMapper.addToBundle(bundle, patientRecord);
-      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addToBundle(bundle, item));
+      ngsReports.forEach(item -> genomicStudyAnalysisMapper.addManyToBundle(bundle, item));
     }
 
     final var msiFindings = patientRecord.getMsiFindings();
